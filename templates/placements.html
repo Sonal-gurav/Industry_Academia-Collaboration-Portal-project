@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Placements | AcademiaConnect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #173b67;
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+
+        .page-header {
+            background: #173b67;
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .placement-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+        .placement-card:hover {
+            transform: translateY(-3px);
+            transition: 0.2s;
+        }
+
+        .match {
+            color: #198754;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ url_for('student_dashboard') }}">
+            AcademiaConnect
+        </a>
+
+        <div>
+            <a class="nav-link d-inline-block" href="{{ url_for('student_dashboard') }}">
+                Dashboard
+            </a>
+            <a class="nav-link d-inline-block" href="{{ url_for('logout') }}">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
+
+    <div class="page-header">
+        <h2>Explore Placement Opportunities</h2>
+        <p class="mb-0">
+            Discover job opportunities and find positions that match your skills.
+        </p>
+    </div>
+
+    {% if placements %}
+
+    <div class="row g-4">
+
+        {% for placement in placements %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card placement-card">
+                <div class="card-body">
+
+                    <h5 class="card-title fw-bold">
+                        {{ placement.job_title }}
+                    </h5>
+
+                    <h6 class="text-primary">
+                        {{ placement.company_name }}
+                    </h6>
+
+                    <p class="text-muted">
+                        {{ placement.job_description[:150] }}
+                        {% if placement.job_description|length > 150 %}...{% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ placement.location or 'Not specified' }}
+                    </p>
+
+                    <p>
+                        <strong>Employment:</strong>
+                        {{ placement.employment_type }}
+                    </p>
+
+                    <p>
+                        <strong>Salary:</strong>
+                        {{ placement.salary or 'Not specified' }}
+                    </p>
+
+                    <p>
+                        <strong>Required Skills:</strong>
+                        {{ placement.required_skills or 'Not specified' }}
+                    </p>
+
+                    <p class="match">
+                        Skill Match: {{ placement.match_percentage }}%
+                    </p>
+
+                    {% if placement.application_deadline %}
+                    <p>
+                        <strong>Deadline:</strong>
+                        {{ placement.application_deadline }}
+                    </p>
+                    {% endif %}
+
+                    {% if placement.already_applied %}
+                        <button class="btn btn-secondary w-100" disabled>
+                            Already Applied
+                        </button>
+                    {% else %}
+                        <a href="{{ url_for('placement_details', placement_id=placement.placement_id) }}"
+                           class="btn btn-primary w-100">
+                            View Details & Apply
+                        </a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info text-center p-4">
+        <h5>No Placement Opportunities Available</h5>
+        <p class="mb-0">
+            There are currently no open placement opportunities.
+            Please check again later.
+        </p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

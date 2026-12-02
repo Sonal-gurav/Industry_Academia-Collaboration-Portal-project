@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skill Assessment | AcademiaConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+        .navbar {
+            background: #173b67;
+        }
+        .assessment-card {
+            border: 0;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+        }
+        .question {
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            background: white;
+        }
+        .result-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #173b67;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ url_for('student_dashboard') }}">
+            AcademiaConnect
+        </a>
+        <div>
+            <a class="btn btn-outline-light btn-sm me-2"
+               href="{{ url_for('student_dashboard') }}">Dashboard</a>
+            <a class="btn btn-light btn-sm"
+               href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="mb-4">
+                <h1 class="h2 fw-bold">Skill Assessment</h1>
+                <p class="text-secondary">
+                    Answer all five questions and submit your assessment.
+                    Your score will be saved to your student account.
+                </p>
+            </div>
+
+            {% if message %}
+            <div class="alert alert-info" role="status">
+                {{ message }}
+            </div>
+            {% endif %}
+
+            {% if score is not none %}
+            <div class="card assessment-card mb-4">
+                <div class="card-body text-center p-4">
+                    <h2 class="h5">Your latest score</h2>
+                    <div class="result-score">{{ score }} / {{ total_questions }}</div>
+                    <p class="mb-0">
+                        {% if score == total_questions %}
+                            Excellent work! You answered every question correctly.
+                        {% elif score >= 3 %}
+                            Good effort! Keep practising to improve your skills.
+                        {% else %}
+                            Keep learning and try again to improve your score.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('skill_assessment') }}"
+                  class="card assessment-card">
+                <div class="card-body p-4">
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    <div class="question">
+                        <p class="fw-bold">1. Which keyword defines a function in Python?</p>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q1" id="q1a" value="def" required>
+                            <label class="form-check-label" for="q1a">def</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q1" id="q1b" value="function">
+                            <label class="form-check-label" for="q1b">function</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q1" id="q1c" value="return">
+                            <label class="form-check-label" for="q1c">return</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q1" id="q1d" value="print">
+                            <label class="form-check-label" for="q1d">print</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p class="fw-bold">2. Which HTML tag creates a hyperlink?</p>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q2" id="q2a" value="a" required>
+                            <label class="form-check-label" for="q2a">&lt;a&gt;</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q2" id="q2b" value="b">
+                            <label class="form-check-label" for="q2b">&lt;p&gt;</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q2" id="q2c" value="c">
+                            <label class="form-check-label" for="q2c">&lt;h1&gt;</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q2" id="q2d" value="d">
+                            <label class="form-check-label" for="q2d">&lt;img&gt;</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p class="fw-bold">3. Which technology is primarily used to style web pages?</p>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q3" id="q3a" value="css" required>
+                            <label class="form-check-label" for="q3a">CSS</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q3" id="q3b" value="html">
+                            <label class="form-check-label" for="q3b">HTML</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q3" id="q3c" value="javascript">
+                            <label class="form-check-label" for="q3c">JavaScript</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q3" id="q3d" value="python">
+                            <label class="form-check-label" for="q3d">Python</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p class="fw-bold">4. Which SQL command retrieves data from a database?</p>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q4" id="q4a" value="select" required>
+                            <label class="form-check-label" for="q4a">SELECT</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q4" id="q4b" value="insert">
+                            <label class="form-check-label" for="q4b">INSERT</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q4" id="q4c" value="update">
+                            <label class="form-check-label" for="q4c">UPDATE</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q4" id="q4d" value="delete">
+                            <label class="form-check-label" for="q4d">DELETE</label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <p class="fw-bold">5. Which is an important professional skill for working effectively with others?</p>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q5" id="q5a" value="communication" required>
+                            <label class="form-check-label" for="q5a">Communication</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q5" id="q5b" value="teamwork">
+                            <label class="form-check-label" for="q5b">Teamwork</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q5" id="q5c" value="adaptability">
+                            <label class="form-check-label" for="q5c">Adaptability</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="q5" id="q5d" value="leadership">
+                            <label class="form-check-label" for="q5d">Leadership</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        Submit Assessment
+                    </button>
+                </div>
+            </form>
+
+            <section class="card assessment-card mt-4">
+                <div class="card-body p-4">
+                    <h2 class="h5 fw-bold">My Previous Results</h2>
+
+                    {% if previous_results %}
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Score</th>
+                                    <th>Date and time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for result in previous_results %}
+                                <tr>
+                                    <td>
+                                        {{ result.score }} / {{ result.total_questions }}
+                                    </td>
+                                    <td>
+                                        {{ result.assessed_at }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-secondary mb-0">
+                        No saved assessment results yet. Complete your first assessment above.
+                    </p>
+                    {% endif %}
+                </div>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

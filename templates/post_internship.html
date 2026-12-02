@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Internship | AcademiaConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #173b63;
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+
+        .form-container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .required {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ url_for('industry_dashboard') }}">
+            AcademiaConnect
+        </a>
+
+        <div class="ms-auto">
+            <a href="{{ url_for('industry_dashboard') }}" class="btn btn-outline-light btn-sm">
+                Dashboard
+            </a>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm ms-2">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="form-container">
+
+        <h2 class="mb-2">Post a New Internship</h2>
+        <p class="text-muted mb-4">
+            Share an internship opportunity with students and connect with emerging talent.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('post_internship') }}">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Internship Title <span class="required">*</span>
+                </label>
+                <input type="text" name="title" class="form-control"
+                       placeholder="Example: Python Developer Intern" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Company Name <span class="required">*</span>
+                </label>
+                <input type="text" name="company_name" class="form-control"
+                       placeholder="Enter company name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Internship Description <span class="required">*</span>
+                </label>
+                <textarea name="description" class="form-control" rows="5"
+                          placeholder="Describe the internship responsibilities and learning opportunities..."
+                          required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Required Skills</label>
+                <textarea name="required_skills" class="form-control" rows="3"
+                          placeholder="Example: Python, Flask, MySQL, HTML, CSS"></textarea>
+                <small class="text-muted">
+                    Separate skills using commas.
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Eligibility Criteria</label>
+                <textarea name="eligibility" class="form-control" rows="3"
+                          placeholder="Example: Students pursuing B.Tech, BCA, MCA or related degrees"></textarea>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" name="location" class="form-control"
+                           placeholder="Example: Pune, Maharashtra">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Internship Type</label>
+                    <select name="internship_type" class="form-select" required>
+                        <option value="On-site">On-site</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Hybrid">Hybrid</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Duration</label>
+                    <input type="text" name="duration" class="form-control"
+                           placeholder="Example: 3 Months">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Stipend</label>
+                    <input type="text" name="stipend" class="form-control"
+                           placeholder="Example: ₹10,000 per month / Unpaid">
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Application Deadline</label>
+                <input type="date" name="application_deadline" class="form-control">
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary px-4">
+                    Publish Internship
+                </button>
+
+                <a href="{{ url_for('industry_dashboard') }}"
+                   class="btn btn-outline-secondary px-4">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
